@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mi portal empresarial | RHO Seguridad Industrial</title>
+<link rel="stylesheet" href="portal-empresas.css"></head>
+<body data-view="cliente">
+<header><div class="bar"><a href="index.html" aria-label="Inicio de RHO"><img src="logo-rho.jpeg" alt="RHO Seguridad Industrial"></a>
+<nav><a href="cuenta.html">Mi cuenta</a><a href="index.html">Inicio</a></nav></div></header>
+<main><div class="heading"><div><h1>Mi portal empresarial</h1><p>Consulta tus folios y responde a las cotizaciones de RHO.</p></div><a class="primary" href="suministro-especializado.html#cotizador-empresas">Solicitar cotización</a></div>
+<p id="status" role="status">Verificando tu acceso…</p>
+<p id="login" hidden><a class="primary" href="login.html?next=portal-empresas.html">Iniciar sesión en RHO</a></p>
+<div id="content" hidden>
+<section aria-labelledby="records-title"><div class="row"><h2 id="records-title">Mis folios</h2>
+<button id="refresh" type="button">Actualizar</button></div>
+<div id="records" class="records"></div><button id="more" type="button" hidden>Ver más folios</button></section>
+<section id="detail" aria-label="Detalle de la solicitud" hidden tabindex="-1"></section>
+<details><summary>Vincular mi cuenta a una empresa</summary><p>Si Comercial te entregó un código, ingrésalo con el correo al que está asignado. Los nuevos folios a nombre de esa empresa serán visibles para los contactos vinculados a esa empresa.</p>
+ <form id="link-form"><label>Código de invitación<input name="code" required maxlength="36" autocomplete="off" placeholder="Código de Comercial"></label>
+ <button>Vincular cuenta</button><output id="link-result" aria-live="polite"></output></form></details></div><noscript>Activa JavaScript para usar el portal.</noscript>
+</main><footer><a href="aviso-privacidad.html">Aviso de privacidad</a></footer>
+<script type="module" src="portal-empresas.js"></script></body></html>

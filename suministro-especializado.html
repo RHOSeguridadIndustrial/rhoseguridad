@@ -11,8 +11,10 @@
 </div><p class="supply-note">Disponibilidad, precio y plazo de entrega sujetos a confirmación en la cotización.</p>
 <section id="cotizador-empresas" class="business-quote" aria-labelledby="quote-title">
 <div class="quote-heading"><p class="supply-eyebrow">Compras por volumen · Pedidos especiales</p><h2 id="quote-title">Solicita una cotización para tu empresa</h2><p>Indica qué necesitas, en qué cantidad y para cuándo. RHO revisará disponibilidad, precio por volumen y opciones de entrega.</p><a href="cotizador.html">¿Buscas precios del catálogo? Abrir cotizador de artículos →</a></div>
+<p><a class="supply-back" href="portal-empresas.html">Mi portal empresarial · Consultar folios</a></p>
+<datalist id="catalogo-empresas"></datalist>
 <form id="business-form">
-<p class="supply-note">* Campos obligatorios. Tus datos se incluyen en el mensaje solo cuando decides continuar a WhatsApp.</p>
+<p class="supply-note">* Campos obligatorios. Al revisar podrás enviar la solicitud desde tu cuenta RHO o compartirla por WhatsApp.</p>
 <fieldset><legend>1. Datos de contacto</legend><div class="form-grid">
 <label>Nombre *<input name="nombre" required maxlength="100" autocomplete="name"></label>
 <label>Empresa *<input name="empresa" required maxlength="120" autocomplete="organization"></label>
@@ -33,7 +35,12 @@
 <p class="supply-note">La fecha indicada es una necesidad de tu empresa, no una promesa de entrega. RHO confirmará precio, disponibilidad, flete y plazo. Esta solicitud no reserva mercancía ni genera un cobro.</p>
 <button class="supply-action" type="submit">Revisar solicitud →</button>
 </form>
-<section id="business-review" class="business-review" hidden aria-labelledby="review-title"><h3 id="review-title" tabindex="-1">Revisa tu solicitud</h3><pre id="business-summary"></pre><p>Se abrirá WhatsApp con este mensaje. Revísalo y pulsa Enviar para compartirlo con RHO.</p><a id="business-whatsapp" class="supply-action" target="_blank" rel="noopener">Continuar a WhatsApp →</a><button id="edit-request" type="button" class="secondary-action">Editar solicitud</button></section>
+<section id="business-review" class="business-review" hidden aria-labelledby="review-title"><h3 id="review-title" tabindex="-1">Revisa tu solicitud</h3><pre id="business-summary"></pre><p>Envía la solicitud desde tu cuenta RHO para obtener un folio y consultar la respuesta de Comercial.</p>
+<button type="button" id="business-send" class="supply-action" disabled>Enviar solicitud a RHO</button>
+<p id="business-status" role="status">Conectando con el portal…</p>
+<a id="business-login" href="login.html?next=portal-empresas.html" target="_blank" rel="noopener" hidden>Iniciar sesión en otra pestaña</a>
+<a id="business-record" hidden>Ver mi folio</a>
+<p>También puedes compartir la solicitud por WhatsApp. Se abrirá WhatsApp con este mensaje. Revísalo y pulsa Enviar para compartirlo con RHO.</p><a id="business-whatsapp" class="supply-action" target="_blank" rel="noopener">Continuar a WhatsApp →</a><button id="edit-request" type="button" class="secondary-action">Editar solicitud</button></section>
 <noscript><p>Para usar el cotizador activa JavaScript o <a href="https://wa.me/525545683441">solicita tu cotización por WhatsApp</a>.</p></noscript>
 </section></main><footer><div class="footer-logo">R<span class="h">H</span><span class="o">O</span></div><div class="footer-sub">Seguridad Industrial</div><div class="copyright">© 2026 RHO Seguridad Industrial. Todos los derechos reservados. · Versión 10.5</div></footer><script>const b=document.querySelector('.menu-btn'),m=document.querySelector('.menu-panel');if(b&&m){b.addEventListener('click',e=>{e.stopPropagation();const open=m.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});m.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')})}</script><script type="module">import{updateCartBadges}from'./cart.js?v=10.4';updateCartBadges();</script><script src="./footer.js?v=20261001-imageguard"></script><script>(function(){
 'use strict';
@@ -43,7 +50,7 @@ date.min=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'n
 function invalidate(){review.hidden=true;document.getElementById('business-whatsapp').removeAttribute('href');}
 function renumber(){Array.from(items.children).forEach((row,i)=>{row.querySelector('h3').textContent='Artículo '+(i+1);row.querySelector('button').disabled=items.children.length===1;});add.disabled=items.children.length>=12;}
 function addItem(focus){counter++;const row=document.createElement('div');row.className='business-item';
-row.innerHTML='<h3></h3><div class="item-grid"><label class="item-name">Producto *<input data-field="producto" required maxlength="160" placeholder="Nombre del artículo"></label><label>Cantidad *<input data-field="cantidad" required type="number" min="1" max="9999999" step="1" inputmode="numeric" placeholder="Ej. 100"></label><label>Unidad *<select data-field="unidad"><option>Piezas</option><option>Pares</option><option>Cajas</option><option>Paquetes</option><option>Juegos</option><option>Metros</option><option>Otra (especificar)</option></select></label></div><label class="item-spec">Marca, modelo y especificaciones<textarea data-field="detalle" rows="2" maxlength="700" placeholder="Talla, color, norma requerida, contenido por caja o unidad especial."></textarea></label><button type="button" class="secondary-action">Quitar artículo</button>';
+row.innerHTML='<h3></h3><div class="item-grid"><label class="item-name">Producto *<input data-field="producto" list="catalogo-empresas" required maxlength="160" placeholder="Nombre del artículo"></label><label>Cantidad *<input data-field="cantidad" required type="number" min="1" max="9999999" step="1" inputmode="numeric" placeholder="Ej. 100"></label><label>Unidad *<select data-field="unidad"><option>Piezas</option><option>Pares</option><option>Cajas</option><option>Paquetes</option><option>Juegos</option><option>Metros</option><option>Otra (especificar)</option></select></label></div><label class="item-spec">Marca, modelo y especificaciones<textarea data-field="detalle" rows="2" maxlength="700" placeholder="Talla, color, norma requerida, contenido por caja o unidad especial."></textarea></label><button type="button" class="secondary-action">Quitar artículo</button>';
 row.querySelector('button').addEventListener('click',()=>{if(items.children.length>1){row.remove();renumber();invalidate();document.getElementById('item-status').textContent='Artículo eliminado.';add.focus();}});
 items.appendChild(row);renumber();invalidate();if(focus)row.querySelector('input').focus();}
 add.addEventListener('click',()=>{if(items.children.length<12)addItem(true);});
@@ -66,4 +73,4 @@ document.getElementById('business-whatsapp').href='https://wa.me/525545683441?te
 review.hidden=false;document.getElementById('review-title').focus();review.scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('edit-request').addEventListener('click',()=>{invalidate();form.elements.nombre.focus();});
 addItem(false);
-})();</script></body></html>
+})();</script><script type="module" src="solicitud-empresas.js"></script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Cotizaciones empresariales | RHO Seguridad Industrial</title>
+<link rel="stylesheet" href="portal-empresas.css"></head>
+<body data-view="admin">
+<header><div class="bar"><a href="index.html" aria-label="Inicio de RHO"><img src="logo-rho.jpeg" alt="RHO Seguridad Industrial"></a>
+<nav><a href="admin.html">Administración</a><a href="index.html">Inicio</a></nav></div></header>
+<main><div class="heading"><div><h1>Cotizaciones empresariales</h1><p>Revisa solicitudes, prepara cotizaciones y programa el siguiente contacto.</p></div></div>
+<p id="status" role="status">Verificando tu acceso…</p>
+<p id="login" hidden><a class="primary" href="login.html?next=admin-cotizaciones.html">Iniciar sesión en RHO</a></p>
+<div id="content" hidden>
+<section aria-labelledby="records-title"><div class="row"><h2 id="records-title">Bandeja de solicitudes</h2>
+<button id="refresh" type="button">Actualizar</button></div>
+<div id="records" class="records"></div><button id="more" type="button" hidden>Ver más folios</button></section>
+<section id="detail" aria-label="Detalle de la solicitud" hidden tabindex="-1"></section>
+<details><summary>Invitar contacto de empresa</summary><form id="link-form">
+ <label>Empresa vinculada<input name="company" required maxlength="120" placeholder="Nombre de la cuenta empresarial"></label>
+ <label>Correo del contacto<input name="email" type="email" required maxlength="254"></label>
+ <button>Generar código por 24 horas</button><output id="link-result" aria-live="polite"></output>
+ </form></details></div><noscript>Activa JavaScript para usar el portal.</noscript>
+</main><footer><a href="aviso-privacidad.html">Aviso de privacidad</a></footer>
+<script type="module" src="portal-empresas.js"></script></body></html>
